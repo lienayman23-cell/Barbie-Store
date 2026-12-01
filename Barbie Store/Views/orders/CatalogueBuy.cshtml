@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Barbie_Store.Models.items>
+
+@{
+    Layout = "~/Views/Shared/layoutCustomer.cshtml";
+}
+
+<h1>Barbie Store Catalogue</h1>
+
+<div class="container-fluid">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        @item.name
+                    </div>
+                    <div class="card-body">
+                        <img src="~/images/@item.imgfile" height="150" />
+                    </div>
+                    <div class="card-footer">
+                        Price: @item.price
+                        <br />
+                        <a asp-action="ItemBuyDetail"
+                           asp-route-id="@item.Id">Buy</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

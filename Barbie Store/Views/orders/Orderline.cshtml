@@ -1,0 +1,68 @@
+﻿
+@model IEnumerable<Barbie_Store.Models.orderline>
+
+@using Microsoft.AspNetCore.Http
+
+@{
+    if (Context.Session.GetString("Role") == "admin")
+    {
+        Layout = "~/Views/Shared/layoutMaster.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/layoutCustomer.cshtml";
+    }
+}
+
+<link rel="stylesheet" href="~/css/barbie-orders.css" asp-append-version="true" />
+
+<div class="barbie-orders">
+    <div class="orders-card">
+
+        <h1>Order Details ♡</h1>
+
+        <div class="pink-divider"></div>
+
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.itemname)</th>
+                        <th>@Html.DisplayNameFor(model => model.itemquant)</th>
+                        <th>@Html.DisplayNameFor(model => model.itemprice)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.itemname)</td>
+                            <td>@Html.DisplayFor(modelItem => item.itemquant)</td>
+                            <td>@Html.DisplayFor(modelItem => item.itemprice)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p class="orders-back-link">
+
+            @if (Context.Session.GetString("Role") == "admin")
+            {
+                <a asp-action="Index"
+                   class="orders-btn">
+                    Back to Report ♡
+                </a>
+            }
+            else
+            {
+                <a asp-action="MyOrder"
+                   class="orders-btn">
+                    Back to My Purchase ♡
+                </a>
+            }
+
+        </p>
+
+    </div>
+</div>

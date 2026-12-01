@@ -1,0 +1,68 @@
+﻿
+@{
+    Layout = "~/Views/Shared/layoutMaster.cshtml";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card">
+
+                <div class="card-header text-center">
+                    <h2>Send email</h2>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="email" method="post">
+
+                        <div class="form-group">
+
+                            <label class="control-label">
+                                Customer Email Address
+                            </label>
+
+                            <input name="address"
+                                   type="email"
+                                   placeholder="Enter the customer email"
+                                   class="form-control"
+                                   required />
+
+                            <br />
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label class="control-label">
+                                Message
+                            </label>
+
+                            <textarea name="body"
+                                      rows="6"
+                                      cols="50"
+                                      class="form-control"
+                                      required></textarea>
+
+                        </div>
+
+                        <input type="submit"
+                               value="Send Email"
+                               class="btn btn-success" />
+
+                       <p class="barbie-email-success">@ViewData["Message"]</p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

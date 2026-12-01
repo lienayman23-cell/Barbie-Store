@@ -1,0 +1,2508 @@
+@charset "UTF-8";
+/* =====================================================================
+   BARBIE STORE - site.css  (مبني على Views مشروعك الحقيقية)
+   ---------------------------------------------------------------------
+   1) استبدل محتوى wwwroot/css/site.css بهذا الملف كاملاً.
+   2) صفحتا login و registration عندهما Layout = null، فضع في أعلاهما:
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+   لا تحتاج تغيير أي HTML آخر. الملف يتغلب على <style> الداخلي في الـ layouts.
+   ===================================================================== */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* ============ TOKENS ============ */
+:root {
+    --pink: #e0218a;
+    --pink-hot: #ff3fa4;
+    --pink-soft: #ffd3ea;
+    --blush: #fff0f7;
+    --plum: #3b0a2a;
+    --sun: #ffd84d;
+    --sky: #7fd6ff;
+    --display: "Bagel Fat One","Trebuchet MS",sans-serif;
+    --body: "Quicksand", "Segoe UI", sans-serif;
+}
+
+/* ============ BASE ============ */
+*, *::before, *::after {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--pink) var(--pink-soft)
+}
+
+    html body {
+        font-family: var(--body);
+        color: var(--plum);
+        background-color: var(--blush);
+        margin: 0;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+        html body > .container {
+            flex: 1 0 auto;
+            width: 100%
+        }
+
+::selection {
+    background: var(--pink);
+    color: #fff
+}
+
+:focus-visible {
+    outline: 3px solid var(--plum) !important;
+    outline-offset: 3px
+}
+
+a {
+    color: var(--pink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s
+}
+
+    a:hover {
+        color: #a3125f
+    }
+
+img {
+    max-width: 100%
+}
+
+main {
+    padding-top: 30px;
+    padding-bottom: 30px
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--display);
+    font-weight: 400;
+    color: var(--pink);
+    line-height: 1.1
+}
+
+h4 {
+    color: var(--plum);
+    font-family: var(--body);
+    font-weight: 700
+}
+
+hr {
+    border: 0;
+    height: 4px;
+    opacity: .5;
+    background: repeating-linear-gradient(90deg,var(--pink) 0 12px,transparent 12px 22px)
+}
+
+/* Page titles on every inner page */
+main > h1 {
+    font-size: clamp(2.2rem,5vw,3.3rem);
+    margin-bottom: 26px;
+    text-shadow: 0 4px 0 var(--pink-soft)
+}
+
+    main > h1::after {
+        content: "";
+        display: block;
+        height: 8px;
+        margin-top: 8px;
+        border-radius: 99px;
+        background: repeating-linear-gradient(90deg,var(--pink) 0 14px,var(--pink-soft) 14px 22px);
+    }
+
+/* ============ FLOATING HEARTS + TWINKLING STARS (behind everything) ============ */
+html body::before, html body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: -1
+}
+
+html body::before { /* hearts drifting up */
+    top: 0;
+    height: calc(100vh + 520px);
+    will-change: transform;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg opacity='.5'%3E%3Cpath fill='%23ff8fc9' transform='translate(40 60) scale(1.8)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3Cpath fill='%23ffb3dc' transform='translate(330 30) scale(1.1)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3Cpath fill='%23ff3fa4' transform='translate(190 260) scale(2.3)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3Cpath fill='%23ffb3dc' transform='translate(430 340) scale(1.4)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3Cpath fill='%23ff8fc9' transform='translate(60 430) scale(1)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/g%3E%3C/svg%3E");
+    animation: rise 70s linear infinite;
+}
+
+html body::after { /* stars and sparkles twinkling */
+    top: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath fill='%23ffd84d' transform='translate(50 90) scale(1.3)' d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3Cpath fill='%23ff8fc9' transform='translate(250 40)' d='M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0z'/%3E%3Cpath fill='%23ffd84d' transform='translate(310 250) scale(1.5)' d='M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0z'/%3E%3Cpath fill='%23ffb3dc' transform='translate(110 290) scale(.9)' d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3Cpath fill='%237fd6ff' transform='translate(200 170) scale(.8)' d='M12 0c.6 6.5 5.5 11.4 12 12-6.5.6-11.4 5.5-12 12-.6-6.5-5.5-11.4-12-12C6.5 11.4 11.4 6.5 12 0z'/%3E%3C/svg%3E");
+    animation: twinkle 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-520px)
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .25
+    }
+
+    to {
+        opacity: .8
+    }
+}
+
+/* ============ NAVBAR (admin + customer layouts) ============ */
+html body > header {
+    position: sticky;
+    top: 0;
+    z-index: 1030
+}
+
+html body .navbar {
+    background: rgba(255,240,247,.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 4px solid var(--pink-soft);
+    padding: 10px 0;
+    box-shadow: 0 10px 30px rgba(224,33,138,.15);
+}
+
+html body .navbar-brand {
+    font-family: var(--display);
+    font-size: 1.55rem;
+    color: var(--pink);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    html body .navbar-brand:hover {
+        color: var(--pink-hot)
+    }
+
+.navbar-brand::before {
+    content: "";
+    width: 46px;
+    height: 46px;
+    flex: none;
+    background: url('/images/barbie-logo.png') center/contain no-repeat;
+    animation: bob 3s ease-in-out infinite;
+}
+
+html body .navbar-nav {
+    gap: 4px
+}
+
+    html body .navbar-nav .nav-link {
+        color: var(--plum);
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition: background .2s,color .2s,transform .2s,box-shadow .2s;
+    }
+
+        html body .navbar-nav .nav-link:hover {
+            background: var(--pink);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #a3125f
+        }
+
+    html body .navbar-nav .nav-item:last-child .nav-link {
+        background: var(--plum);
+        color: #fff
+    }
+
+        html body .navbar-nav .nav-item:last-child .nav-link:hover {
+            background: var(--pink-hot)
+        }
+
+.navbar-toggler {
+    border: 3px solid var(--pink);
+    border-radius: 14px
+}
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 4px rgba(255,63,164,.25)
+    }
+
+@keyframes bob {
+    50% {
+        transform: translateY(-5px) rotate(-5deg)
+    }
+}
+
+/* ============ BUTTONS (3D press) ============ */
+.btn {
+    font-family: var(--body);
+    font-weight: 700;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 26px;
+    transition: transform .15s,box-shadow .15s,background .2s
+}
+
+    .btn:hover {
+        transform: translateY(2px)
+    }
+
+    .btn:active {
+        transform: translateY(5px)
+    }
+
+html body .btn-primary, html body .btn-success, html body .btn-default {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 5px 0 #a3125f
+}
+
+    html body .btn-primary:hover, html body .btn-success:hover, html body .btn-default:hover {
+        background: var(--pink-hot);
+        color: #fff;
+        box-shadow: 0 3px 0 #a3125f
+    }
+
+html body .btn-info {
+    background: var(--sky);
+    color: var(--plum);
+    box-shadow: 0 5px 0 #2b9bd0
+}
+
+    html body .btn-info:hover {
+        background: #a6e4ff;
+        color: var(--plum);
+        box-shadow: 0 3px 0 #2b9bd0
+    }
+
+html body .btn-warning {
+    background: var(--sun);
+    color: var(--plum);
+    box-shadow: 0 5px 0 #c79c0c
+}
+
+html body .btn-danger {
+    background: #ff5a7a;
+    color: #fff;
+    box-shadow: 0 5px 0 #b82446
+}
+
+.btn-lg {
+    padding: 14px 34px;
+    font-size: 1.1rem
+}
+
+.btn-close:focus {
+    box-shadow: 0 0 0 4px rgba(255,63,164,.25)
+}
+
+/* ============ TABLES (items, list, users, orders, report, cart) ============ */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+    --bs-table-hover-bg: transparent;
+    width: 100%;
+    margin-bottom: 28px;
+    color: var(--plum);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 3px solid var(--pink-soft);
+    border-radius: 26px;
+    box-shadow: 0 16px 34px rgba(224,33,138,.16);
+}
+
+html body .table > thead > tr > th {
+    background: linear-gradient(135deg,var(--pink-hot),var(--pink));
+    color: #fff;
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: .3px;
+    padding: 15px 16px;
+    border: 0;
+}
+
+html body .table > tbody > tr > td {
+    background: #fff;
+    padding: 12px 16px;
+    vertical-align: middle;
+    border: 0;
+    border-top: 1px solid var(--pink-soft)
+}
+
+html body .table > tbody > tr:nth-child(even) > td {
+    background: var(--blush)
+}
+
+html body .table > tbody > tr:hover > td {
+    background: #ffe3f1
+}
+
+.table img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid var(--pink-soft);
+    transition: transform .35s
+}
+
+.table tr:hover img {
+    transform: scale(1.18) rotate(-5deg)
+}
+/* Edit | Details | Delete  ->  colourful chips (the "|" text is hidden) */
+.table td:last-child:has(> a) {
+    font-size: 0;
+    white-space: nowrap
+}
+
+.table td > a {
+    display: inline-block;
+    font-size: .9rem;
+    font-weight: 700;
+    padding: 5px 15px;
+    margin: 2px;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    color: var(--pink);
+    transition: transform .15s,background .2s,color .2s;
+}
+
+    .table td > a:hover {
+        background: var(--pink);
+        color: #fff;
+        transform: translateY(-2px)
+    }
+
+    .table td > a[href*="edit" i] {
+        background: #fff1b3;
+        color: #8a6500
+    }
+
+    .table td > a[href*="details" i], .table td > a[href*="orderline" i], .table td > a[href*="ordersdetail" i] {
+        background: #d8f3ff;
+        color: #1b78a8
+    }
+
+    .table td > a[href*="delete" i] {
+        background: #ffdbe3;
+        color: #b82446
+    }
+
+    .table td > a[href*="edit" i]:hover {
+        background: var(--sun);
+        color: var(--plum)
+    }
+
+    .table td > a[href*="details" i]:hover, .table td > a[href*="orderline" i]:hover, .table td > a[href*="ordersdetail" i]:hover {
+        background: var(--sky);
+        color: var(--plum)
+    }
+
+    .table td > a[href*="delete" i]:hover {
+        background: #ff5a7a;
+        color: #fff
+    }
+
+/* ============ FORMS ============ */
+.form-group {
+    margin-bottom: 16px
+}
+
+label, .control-label {
+    font-weight: 700;
+    color: var(--plum);
+    margin-bottom: 5px
+}
+
+.form-control, .form-select {
+    border: 2px solid var(--pink-soft);
+    border-radius: 16px;
+    padding: 11px 16px;
+    background-color: #fff;
+    color: var(--plum);
+    transition: border-color .2s,box-shadow .2s;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 4px rgba(255,63,164,.2)
+    }
+
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--pink);
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: middle
+}
+
+.text-danger, .field-validation-error, .validation-summary-errors {
+    color: #d6224e !important;
+    font-weight: 600;
+    font-size: .9rem
+}
+
+.input-validation-error {
+    border-color: #d6224e !important;
+    background: #fff4f6
+}
+/* forms on inner pages sit on a white card */
+main form {
+    background: #fff;
+    border: 3px solid var(--pink-soft);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 16px 34px rgba(224,33,138,.14);
+    max-width: 560px
+}
+
+main .card form, .modal form {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    max-width: none
+}
+
+main .row > .col-md-4 {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 560px
+}
+
+/* ============ ALERTS (total on Buy page) ============ */
+.alert {
+    border-radius: 20px;
+    font-weight: 700;
+    border: 3px solid
+}
+
+.alert-success {
+    background: #fff4c4;
+    border-color: var(--sun);
+    color: var(--plum)
+}
+
+.alert:empty {
+    display: none
+}
+
+/* ============ DETAILS PAGES (dl) ============ */
+dl.row {
+    margin: 0 0 28px;
+    padding: 22px;
+    background: #fff;
+    border: 3px solid var(--pink-soft);
+    border-radius: 28px;
+    box-shadow: 0 16px 34px rgba(224,33,138,.14);
+}
+
+    dl.row > dt {
+        color: var(--pink);
+        font-weight: 700;
+        padding: 11px 14px;
+        border-bottom: 2px dashed var(--pink-soft)
+    }
+
+    dl.row > dd {
+        margin: 0;
+        padding: 11px 14px;
+        border-bottom: 2px dashed var(--pink-soft)
+    }
+
+dd img {
+    max-width: 280px;
+    height: auto !important;
+    border-radius: 24px;
+    border: 4px solid var(--pink-soft);
+    filter: drop-shadow(0 14px 12px rgba(59,10,42,.25))
+}
+
+/* ============ CARDS (3D tilt) ============ */
+html body .card {
+    background: #fff;
+    border: 3px solid var(--pink-soft);
+    border-radius: 28px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 12px 26px rgba(224,33,138,.14);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+}
+
+    html body .card:hover {
+        transform: perspective(900px) rotateX(3deg) rotateY(-5deg) translateY(-12px);
+        box-shadow: 0 28px 0 -12px var(--pink-soft),0 26px 40px rgba(224,33,138,.25);
+    }
+
+    html body .card .card-header {
+        background: linear-gradient(135deg,var(--pink-hot),var(--pink)) !important;
+        color: #fff;
+        font-family: var(--display);
+        font-size: 1.15rem;
+        text-align: center;
+        border: 0;
+        padding: 14px 18px;
+    }
+
+        html body .card .card-header.bg-warning {
+            background: linear-gradient(135deg,#ffe27a,var(--sun)) !important;
+            color: var(--plum)
+        }
+
+    html body .card .card-body {
+        padding: 18px
+    }
+
+.card-body img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    padding: 12px;
+    border-radius: 20px;
+    background: linear-gradient(150deg,var(--pink-soft),#fff);
+    transition: transform .45s;
+}
+
+.card:hover .card-body img {
+    transform: scale(1.1) rotate(3deg)
+}
+
+.card:has(> .card-header.bg-warning) .card-body img {
+    width: auto;
+    height: 90px;
+    margin: 0 auto;
+    padding: 0;
+    background: none
+}
+
+html body .card .card-footer {
+    background: var(--blush);
+    border: 0;
+    padding: 14px 18px;
+    text-align: center;
+    font-weight: 700
+}
+
+.card-footer a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 4px 0 #a3125f;
+    transition: transform .15s,box-shadow .15s;
+}
+
+    .card-footer a:hover {
+        color: #fff;
+        background: var(--pink-hot);
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #a3125f
+    }
+
+.container-fluid > .row {
+    row-gap: 28px
+}
+
+/* ============ CUSTOMER HOME: hero + carousel + contact bar ============
+   (يستهدف صفحة customer_home فقط لأنها الوحيدة التي فيها footer داخل main) */
+main:has(> footer) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr)
+}
+
+    main:has(> footer)::before {
+        content: "";
+        grid-area: 1 / 1 / 4 / 2;
+        z-index: 0;
+        border-radius: 42px;
+        background: radial-gradient(circle at 12% 25%,rgba(255,255,255,.28) 0 70px,transparent 71px), radial-gradient(circle at 88% 85%,rgba(255,216,77,.5) 0 100px,transparent 101px), linear-gradient(135deg,var(--pink-hot),var(--pink) 60%,#b8166f);
+        box-shadow: 0 28px 54px rgba(224,33,138,.38);
+    }
+
+    main:has(> footer)::after { /* gold 3D spinning star */
+        content: "";
+        grid-area: 1 / 1 / 4 / 2;
+        z-index: 1;
+        pointer-events: none;
+        justify-self: end;
+        align-self: center;
+        margin-right: clamp(20px,7vw,90px);
+        width: clamp(110px,18vw,200px);
+        aspect-ratio: 1;
+        background: linear-gradient(135deg,#fff6b8,var(--sun) 50%,#e0a800);
+        clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+        animation: coin 5s linear infinite;
+    }
+
+    main:has(> footer) > h1, main:has(> footer) > p {
+        grid-column: 1;
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        margin: 0;
+        max-width: none;
+        padding-inline: clamp(26px,5vw,60px);
+    }
+
+    main:has(> footer) > h1 {
+        grid-row: 1;
+        padding-top: clamp(36px,6vw,64px);
+        font-size: clamp(2.4rem,7vw,4.6rem);
+        text-shadow: 0 6px 0 rgba(59,10,42,.28)
+    }
+
+        main:has(> footer) > h1::after {
+            content: none
+        }
+
+        main:has(> footer) > h1::before { /* glossy floating sphere */
+            content: "";
+            position: absolute;
+            right: 34%;
+            top: 26px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 28%,#fff 0 12%,var(--sky) 40%,#2b9bd0 100%);
+            box-shadow: 0 16px 26px rgba(59,10,42,.25);
+            animation: float 6s ease-in-out infinite;
+        }
+
+    main:has(> footer) > p:nth-of-type(1) {
+        grid-row: 2;
+        font-size: 1.3rem;
+        font-weight: 700;
+        padding-top: 8px
+    }
+
+    main:has(> footer) > p:nth-of-type(2) {
+        grid-row: 3;
+        padding-bottom: clamp(36px,6vw,64px);
+        max-width: 34rem;
+        opacity: .95
+    }
+
+        main:has(> footer) > p:nth-of-type(2)::after { /* beating white heart */
+            content: "";
+            position: absolute;
+            right: 28%;
+            bottom: 34px;
+            width: 54px;
+            height: 50px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;
+            animation: beat 1.4s ease-in-out infinite;
+        }
+
+    main:has(> footer) > h2 {
+        grid-row: 4;
+        margin: 56px 0 0;
+        text-align: center;
+        font-size: clamp(1.9rem,4.5vw,2.8rem)
+    }
+
+        main:has(> footer) > h2::before {
+            content: "★";
+            color: var(--sun);
+            margin-right: 14px;
+            text-shadow: 0 3px 0 #c79c0c
+        }
+
+        main:has(> footer) > h2::after {
+            content: "♥";
+            color: var(--pink-hot);
+            margin-left: 14px
+        }
+
+    main:has(> footer) > .container-fluid {
+        grid-row: 5;
+        padding: 0
+    }
+    /* horizontal snap carousel */
+    main:has(> footer) .row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 26px;
+        margin: 0;
+        padding: 30px 8px 44px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: var(--pink) var(--pink-soft);
+        -webkit-mask-image: linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+        mask-image: linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+    }
+
+        main:has(> footer) .row > [class*="col-"] {
+            flex: 0 0 min(290px,78vw);
+            width: auto;
+            max-width: none;
+            padding: 0;
+            scroll-snap-align: center
+        }
+
+        main:has(> footer) .row::-webkit-scrollbar {
+            height: 10px
+        }
+
+        main:has(> footer) .row::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 10px
+        }
+
+        main:has(> footer) .row::-webkit-scrollbar-track {
+            background: var(--pink-soft);
+            border-radius: 10px
+        }
+/* contact bar */
+main > footer {
+    grid-row: 6;
+    margin-top: 34px;
+    padding: 22px;
+    border-radius: 30px;
+    text-align: center;
+    color: #87335F;
+    background: #FFFDFE;
+    border: 2px solid #EAB7D3;
+    box-shadow: 0 8px 25px rgba(190, 70, 136, 0.10);
+    display: flex;
+    justify-content: center;
+    gap: 14px 42px;
+    flex-wrap: wrap;
+    font-weight: 700;
+}
+
+    main > footer p {
+        margin: 0
+    }
+
+        main > footer p:first-child::before {
+            content: "✉ ";
+            color: var(--sun)
+        }
+
+        main > footer p:last-child::before {
+            content: "☎ ";
+            color: var(--sun)
+        }
+
+@keyframes coin {
+    from {
+        transform: perspective(700px) rotateY(0)
+    }
+
+    to {
+        transform: perspective(700px) rotateY(360deg)
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-24px)
+    }
+}
+
+@keyframes beat {
+    0%,100% {
+        transform: scale(1)
+    }
+
+    15% {
+        transform: scale(1.25)
+    }
+
+    30% {
+        transform: scale(1)
+    }
+
+    45% {
+        transform: scale(1.18)
+    }
+}
+
+/* ============ DASHBOARD ============ */
+#chart_div {
+    display: inline-block;
+    margin: 0 0 28px;
+    padding: 14px;
+    background: #fff;
+    border: 3px solid var(--pink-soft);
+    border-radius: 28px;
+    box-shadow: 0 16px 34px rgba(224,33,138,.14)
+}
+
+.card-body h2 {
+    font-size: 3rem;
+    color: var(--pink);
+    margin: 6px 0 0
+}
+
+/* ============ MODAL (New Item) ============ */
+.modal-content {
+    border: 4px solid var(--pink-soft);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(59,10,42,.35)
+}
+
+.modal-header {
+    background: linear-gradient(135deg,var(--pink-hot),var(--pink));
+    color: #fff;
+    border: 0;
+    padding: 18px 24px
+}
+
+.modal-title {
+    color: #fff;
+    font-family: var(--display)
+}
+
+.modal-body {
+    padding: 24px
+}
+
+.modal .row {
+    margin: 0
+}
+
+.modal .col-md-4 {
+    width: 100%;
+    max-width: none;
+    padding: 0
+}
+
+.modal-backdrop.show {
+    opacity: .55;
+    background: var(--plum)
+}
+
+/* ============ LOGIN + REGISTRATION (Layout = null) ============ */
+html body:not(:has(header)) {
+    display: grid;
+    grid-template-columns: min(470px,100%);
+    justify-content: center;
+    align-content: center;
+    padding: 40px 16px;
+    background: radial-gradient(circle at 15% 15%,rgba(255,255,255,.45) 0 100px,transparent 101px), radial-gradient(circle at 88% 88%,rgba(255,216,77,.6) 0 140px,transparent 141px), linear-gradient(150deg,var(--pink-hot),var(--pink) 55%,#b8166f);
+    background-attachment: fixed;
+}
+
+    html body:not(:has(header))::before {
+        filter: grayscale(1) brightness(2.4);
+        opacity: .55
+    }
+
+body:not(:has(header)) > h1, body:not(:has(header)) > h2:has(+ form) {
+    color: #fff;
+    text-align: center;
+    text-transform: capitalize;
+    margin: 0 0 18px;
+    font-size: clamp(2.4rem,7vw,3.6rem);
+    text-shadow: 0 5px 0 rgba(59,10,42,.3);
+}
+
+    body:not(:has(header)) > h1::before, body:not(:has(header)) > h2:has(+ form)::before {
+        content: "";
+        display: block;
+        width: 110px;
+        height: 110px;
+        margin: 0 auto 8px;
+        background: url('/images/barbie-logo.png') center/contain no-repeat;
+        animation: bob 3s ease-in-out infinite;
+    }
+
+body:not(:has(header)) > h2:not(:has(+ form)) { /* registration message */
+    font-family: var(--body);
+    font-size: 1.05rem;
+    color: #fff;
+    text-align: center;
+    margin: 18px 0 0;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: rgba(59,10,42,.6);
+}
+
+body:not(:has(header)) > h2:empty {
+    display: none
+}
+
+body:not(:has(header)) .row {
+    display: block;
+    margin: 0
+}
+
+    body:not(:has(header)) .row > .col-md-4 {
+        width: 100%;
+        max-width: none;
+        padding: 0
+    }
+
+body:not(:has(header)) form {
+    position: relative;
+    max-width: none;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border: 4px solid #fff;
+    border-radius: 36px;
+    padding: 34px 32px;
+    box-shadow: 0 30px 60px rgba(59,10,42,.35),0 0 0 12px rgba(255,255,255,.2);
+    animation: pop .8s cubic-bezier(.2,1.4,.4,1) both;
+}
+
+    body:not(:has(header)) form::before { /* beating heart corner */
+        content: "";
+        position: absolute;
+        left: -22px;
+        bottom: -22px;
+        width: 62px;
+        height: 58px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff3fa4' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;
+        animation: beat 1.4s ease-in-out infinite;
+    }
+
+    body:not(:has(header)) form::after { /* gold coin star corner */
+        content: "";
+        position: absolute;
+        top: -34px;
+        right: -26px;
+        width: 84px;
+        aspect-ratio: 1;
+        background: linear-gradient(135deg,#fff6b8,var(--sun) 50%,#e0a800);
+        clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+        animation: coin 5s linear infinite;
+    }
+
+    body:not(:has(header)) form input[type=submit] {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        padding: 13px
+    }
+
+    body:not(:has(header)) form p {
+        text-align: center;
+        margin: 16px 0 0
+    }
+
+    body:not(:has(header)) form .checkbox {
+        margin: 4px 0
+    }
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateX(20deg) translateY(40px) scale(.94)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+/* ============ LAYOUT FOOTER ============ */
+html body footer.footer {
+    margin-top: 40px;
+    padding: 22px 0;
+    text-align: center;
+    font-weight: 700;
+    border: 0 !important;
+    color: #fff !important;
+    background: linear-gradient(135deg,var(--pink-hot),var(--pink)) !important;
+    border-radius: 34px 34px 0 0;
+}
+
+/* ============ LEGACY CLASSES from your old file (kept, restyled) ============ */
+.home-carousel {
+    max-width: 950px;
+    margin: 0 auto 40px;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    box-shadow: 0 20px 40px rgba(224,33,138,.25)
+}
+
+    .home-carousel .carousel-item img {
+        height: 420px;
+        object-fit: cover;
+        width: 100%
+    }
+
+    .home-carousel .carousel-caption {
+        background: rgba(59,10,42,.55);
+        backdrop-filter: blur(6px);
+        border-radius: 18px;
+        padding: 15px
+    }
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    background-color: var(--pink);
+    border-radius: 50%;
+    padding: 20px;
+    background-size: 50%
+}
+
+.welcome-section {
+    text-align: center;
+    margin: 30px 0
+}
+
+.welcome-title {
+    font-family: var(--display);
+    font-size: clamp(2.4rem,6vw,3.6rem);
+    color: var(--pink)
+}
+
+.welcome-text {
+    font-size: 1.2rem;
+    opacity: .85
+}
+
+.auth-page {
+    min-height: calc(100vh - 170px);
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,.95);
+    padding: 35px 30px;
+    border-radius: 30px;
+    border: 3px solid var(--pink-soft);
+    box-shadow: 0 20px 40px rgba(224,33,138,.2)
+}
+
+.auth-title {
+    text-align: center;
+    color: var(--pink);
+    font-family: var(--display)
+}
+
+/* ============ RESPONSIVE + MOTION ============ */
+@media(max-width:860px) {
+    main:has(> footer)::after {
+        opacity: .35
+    }
+
+    main:has(> footer) > h1::before {
+        display: none
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap
+    }
+
+    body:not(:has(header)) form {
+        padding: 28px 22px
+    }
+
+    html body .navbar-nav {
+        padding: 12px 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important
+    }
+
+    html {
+        scroll-behavior: auto
+    }
+}
+
+/* ==========================================
+   BARBIE STORE - FINAL DESIGN ADJUSTMENTS
+   ========================================== */
+
+
+/* ==========================================
+   1. BARBIE LOGO BACKGROUND - ALL PAGES
+   ========================================== */
+
+html body,
+html body:not(:has(header)) {
+    background-color: #fff7fb !important;
+    background-image: linear-gradient( rgba(255, 248, 252, 0.84), rgba(255, 248, 252, 0.84) ), url('/images/barbie-logo.png') !important;
+    background-position: center center, center center !important;
+    background-size: cover, clamp(280px, 42vw, 520px) auto !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-attachment: fixed, fixed !important;
+}
+
+
+    /* Keep decorative hearts and stars subtle */
+
+    html body::before,
+    html body::after {
+        opacity: 0.12 !important;
+    }
+
+
+    /* ==========================================
+   2. REMOVE CARD HOVER MOVEMENT
+   ========================================== */
+
+    /* Stop card rotation and floating */
+
+    html body .card,
+    html body .card:hover {
+        transform: none !important;
+        transition: none !important;
+        box-shadow: 0 12px 26px rgba(224, 33, 138, 0.14) !important;
+    }
+
+
+        /* Stop product images moving inside cards */
+
+        html body .card:hover img,
+        html body .card:hover .card-body img,
+        html body .card .card-body img {
+            transform: none !important;
+            transition: none !important;
+        }
+
+
+    /* Stop table images moving */
+
+    html body .table tr:hover img,
+    html body .table img {
+        transform: none !important;
+        transition: none !important;
+    }
+
+
+    /* Stop action links from moving */
+
+    html body .table td > a:hover,
+    html body .card-footer a:hover {
+        transform: none !important;
+    }
+
+
+    /* Stop buttons from jumping */
+
+    html body .btn:hover,
+    html body .btn:active {
+        transform: none !important;
+    }
+
+
+    /* Stop navbar items from moving */
+
+    html body .navbar-nav .nav-link:hover {
+        transform: none !important;
+    }
+
+
+    /* Keep logo in navbar fixed */
+
+    html body .navbar-brand::before {
+        animation: none !important;
+    }
+
+
+    /* ==========================================
+   3. LOGIN AND REGISTER - CENTERED
+   ========================================== */
+
+    /* For pages with Layout = null */
+
+    html body:not(:has(header)) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 450px);
+        justify-content: center;
+        align-content: center;
+        min-height: 100vh;
+        padding: 40px 18px;
+        gap: 12px;
+    }
+
+
+        /* Login and Register titles */
+
+        html body:not(:has(header)) > h1,
+        html body:not(:has(header)) > h2:has(+ form) {
+            color: #a92d72 !important;
+            text-align: center;
+            text-shadow: none;
+            margin-bottom: 16px;
+        }
+
+
+            /* Static Barbie logo above login/register */
+
+            html body:not(:has(header)) > h1::before,
+            html body:not(:has(header)) > h2:has(+ form)::before {
+                animation: none !important;
+            }
+
+
+        /* Centered white form box */
+
+        html body:not(:has(header)) form {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 35px 30px;
+            background: rgba(255,255,255,0.96);
+            border: 2px solid #f6c2de;
+            border-radius: 28px;
+            box-shadow: 0 18px 48px rgba(190, 70, 136, 0.16);
+            animation: none !important;
+            transform: none !important;
+        }
+
+
+        /* Forms inside Bootstrap rows */
+
+        html body:not(:has(header)) .row {
+            width: 100%;
+            margin: 0;
+            display: block;
+        }
+
+            html body:not(:has(header)) .row > .col-md-4 {
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+
+
+        /* Form fields */
+
+        html body:not(:has(header)) .form-control {
+            border: 2px solid #f3c7df;
+            border-radius: 14px;
+            padding: 12px;
+            background: #fff;
+        }
+
+            html body:not(:has(header)) .form-control:focus {
+                border-color: #e0218a;
+                box-shadow: 0 0 0 4px rgba(224, 33, 138, 0.12);
+            }
+
+
+        /* Login and Register buttons */
+
+        html body:not(:has(header)) input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 18px;
+            background: #e0218a;
+            color: white;
+            font-weight: 700;
+        }
+
+
+        /* Remove unnecessary decorative animations
+   from login/register forms */
+
+        html body:not(:has(header)) form::before,
+        html body:not(:has(header)) form::after {
+            content: none !important;
+        }
+
+
+    /* ==========================================
+   4. EXISTING AUTH BOX CLASSES
+   ========================================== */
+
+    /* Supports pages using auth-page/auth-box */
+
+    html body .auth-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 170px);
+        padding: 25px 15px;
+    }
+
+    html body .auth-box,
+    html body .auth-card {
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 35px 30px;
+        background: rgba(255,255,255,0.96);
+        border: 2px solid #f6c2de;
+        border-radius: 28px;
+        box-shadow: 0 18px 48px rgba(190,70,136,0.16);
+        animation: none !important;
+        transform: none !important;
+    }
+
+
+        /* Avoid a second box inside the auth box */
+
+        html body .auth-box form,
+        html body .auth-card form {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            box-shadow: none;
+            max-width: none;
+        }
+
+
+/* ==========================================
+   5. MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    html body,
+    html body:not(:has(header)) {
+        background-size: cover, 280px auto !important;
+    }
+
+        html body:not(:has(header)) form,
+        html body .auth-box,
+        html body .auth-card {
+            padding: 26px 20px;
+        }
+}
+
+
+/* =========================================
+   BARBIE LUXURY BOUTIQUE
+   LOGIN + REGISTER
+   ========================================= */
+
+html body.barbie-auth-page:not(:has(header)) {
+    display: block !important;
+    min-height: 100vh;
+    padding: 0 !important;
+    margin: 0;
+    background: #fff3f9 !important;
+}
+
+/* Remove old decorations from auth pages */
+
+html body.barbie-auth-page::before,
+html body.barbie-auth-page::after {
+    content: none !important;
+}
+
+/* Split-screen layout */
+
+html body main.barbie-auth-shell {
+    width: min(1250px, 94%);
+    min-height: 690px;
+    margin: 35px auto;
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid #f4c6df;
+    box-shadow: 0 22px 65px rgba(158, 55, 109, 0.14);
+}
+
+/* Barbie photo - left side */
+
+.barbie-auth-visual {
+    position: relative;
+    min-height: 690px;
+    background-image: linear-gradient( 180deg, transparent 55%, rgba(83, 15, 58, 0.65) ), url('/images/barbie-princess.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.barbie-auth-visual-text {
+    position: absolute;
+    left: 38px;
+    right: 38px;
+    bottom: 40px;
+    color: white;
+}
+
+    .barbie-auth-visual-text h2 {
+        color: white;
+        font-family: Georgia, serif;
+        font-size: clamp(30px, 3vw, 43px);
+        font-weight: bold;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .barbie-auth-visual-text p {
+        color: #fff1f8;
+        font-size: 16px;
+        margin: 0;
+    }
+
+/* Right side */
+
+.barbie-auth-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 48px;
+    background: linear-gradient( 145deg, #ffffff, #fff7fb );
+}
+
+.barbie-auth-content {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Branding */
+
+.barbie-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+    .barbie-auth-brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+    }
+
+    .barbie-auth-brand span {
+        font-size: 27px;
+        font-weight: 850;
+        color: #d62b84;
+        letter-spacing: -0.6px;
+    }
+
+.barbie-auth-heading {
+    text-align: center;
+    color: #84335f;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.barbie-auth-description {
+    text-align: center;
+    color: #986f87;
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+/* Override old form styling */
+
+html body.barbie-auth-page form.barbie-boutique-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+    html body.barbie-auth-page form.barbie-boutique-form::before,
+    html body.barbie-auth-page form.barbie-boutique-form::after {
+        content: none !important;
+    }
+
+/* Form labels */
+
+.barbie-boutique-form .form-group {
+    margin-bottom: 20px;
+}
+
+.barbie-boutique-form label {
+    display: block;
+    color: #713c5b;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+
+.barbie-boutique-form .form-control {
+    width: 100%;
+    background: #fff !important;
+    border: 1.5px solid #efc6dd;
+    border-radius: 14px;
+    padding: 13px 16px;
+    color: #633b53;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+    .barbie-boutique-form .form-control:focus {
+        border-color: #df4393;
+        box-shadow: 0 0 0 4px rgba(223,67,147,.10);
+    }
+
+/* Checkboxes / radio buttons */
+
+.barbie-boutique-form .barbie-inline-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 18px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.barbie-boutique-form input[type="checkbox"],
+.barbie-boutique-form input[type="radio"] {
+    accent-color: #dd2f86;
+}
+
+/* Main button */
+
+html body.barbie-auth-page .barbie-boutique-form .barbie-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient( 110deg, #f151a4, #d52281 ) !important;
+    color: white !important;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 8px 18px rgba(213,34,129,.18);
+    transform: none !important;
+    transition: background .2s;
+}
+
+html body.barbie-auth-page .barbie-submit:hover {
+    background: #bb1c70 !important;
+    transform: none !important;
+}
+
+/* Links */
+
+.barbie-auth-switch {
+    margin: 24px 0 0;
+    text-align: center;
+    color: #815b71;
+    font-size: 14px;
+}
+
+    .barbie-auth-switch a {
+        color: #d52183;
+        font-weight: 800;
+    }
+
+.barbie-auth-message {
+    text-align: center;
+    color: #bc2357;
+    margin-top: 18px;
+}
+
+/* Register uses the same design */
+
+.barbie-register-page .barbie-auth-panel {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    html body main.barbie-auth-shell {
+        width: min(500px, 94%);
+        margin: 20px auto;
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .barbie-auth-visual {
+        min-height: 240px;
+        background-position: center 25%;
+    }
+
+    .barbie-auth-visual-text {
+        left: 22px;
+        right: 22px;
+        bottom: 22px;
+    }
+
+        .barbie-auth-visual-text h2 {
+            font-size: 28px;
+        }
+
+    .barbie-auth-panel {
+        padding: 38px 25px;
+    }
+}
+
+
+/* ======================================
+   REGISTER PAGE - FIXED LUXURY LAYOUT
+   ====================================== */
+
+html body.barbie-register-page main.barbie-auth-shell {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* Barbie image panel */
+
+html body.barbie-register-page .barbie-auth-visual {
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    max-height: 850px;
+    min-height: 600px;
+    border-radius: 28px;
+    overflow: hidden;
+    background-image: linear-gradient( to bottom, transparent 55%, rgba(65, 15, 48, 0.65) ), url('/images/barbie-princess.png');
+    background-size: cover, cover !important;
+    background-position: center, center center !important;
+    background-repeat: no-repeat;
+    box-shadow: 0 18px 45px rgba(177, 60, 123, 0.18);
+}
+
+/* Register form panel */
+
+html body.barbie-register-page .barbie-auth-panel {
+    min-height: 0;
+    padding: 48px 40px;
+    background: #fffafd;
+    border: 1px solid #f4c6df;
+    border-radius: 28px;
+    box-shadow: 0 18px 45px rgba(177, 60, 123, 0.12);
+}
+
+/* Small screens */
+
+@media (max-width: 800px) {
+
+    html body.barbie-register-page main.barbie-auth-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        overflow: hidden;
+        background: #fffafd;
+        border-radius: 25px;
+    }
+
+    html body.barbie-register-page .barbie-auth-visual {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: 350px;
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-position: center, center 25% !important;
+    }
+
+    html body.barbie-register-page .barbie-auth-panel {
+        width: 100%;
+        padding: 35px 24px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* REGISTER - SAME CONNECTED DESIGN AS LOGIN */
+
+html body.barbie-register-page main.barbie-auth-shell {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 !important;
+    background: #fffafd;
+    border: 1px solid #f4c6df;
+    border-radius: 30px;
+    box-shadow: 0 22px 65px rgba(158, 55, 109, 0.14);
+    overflow: clip;
+}
+
+/* Barbie image attached to form */
+
+html body.barbie-register-page .barbie-auth-visual {
+    top: 0;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Form attached to image */
+
+html body.barbie-register-page .barbie-auth-panel {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    html body.barbie-register-page main.barbie-auth-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 0 !important;
+    }
+}
+
+
+/* Clear card headings */
+
+html body .card .card-header:not(.bg-warning) {
+    background: linear-gradient( 135deg, #d33687, #bc206f ) !important;
+    color: white !important;
+}
+
+html body .card .card-header h1,
+html body .card .card-header h2,
+html body .card .card-header h3,
+html body .card .card-header h4,
+html body .card .card-header h5 {
+    color: white !important;
+    text-shadow: none !important;
+}
+
+/* Keep yellow dashboard headings dark */
+
+html body .card .card-header.bg-warning,
+html body .card .card-header.bg-warning h1,
+html body .card .card-header.bg-warning h2 {
+    color: #48243e !important;
+}
+
+
+/* BARBIE STORE - SOFT TABLE TYPOGRAPHY */
+
+/* All table text */
+
+html body .table > tbody > tr > td {
+    font-family: "Quicksand", sans-serif !important;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #68445c !important;
+}
+
+    /* Product names / first column */
+
+    html body .table > tbody > tr > td:first-child {
+        font-family: "Fredoka", sans-serif !important;
+        font-size: 17px;
+        font-weight: 500;
+        color: #a73579 !important;
+    }
+
+    /* Descriptions */
+
+    html body .table > tbody > tr > td:nth-child(2) {
+        font-weight: 500;
+        color: #72576b !important;
+    }
+
+/* =====================================
+   BARBIE DASHBOARD DESIGN
+   ===================================== */
+
+/* Center the dashboard */
+
+.dashboard-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 15px 45px;
+}
+
+    /* Dashboard title */
+
+    .dashboard-page > h1 {
+        text-align: center;
+        color: #b82b79;
+        margin-bottom: 35px;
+    }
+
+/* Center the pie chart */
+
+.dashboard-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 38px;
+    overflow-x: auto;
+}
+
+/* Chart container */
+
+html body .dashboard-page #chart_div {
+    display: block;
+    flex-shrink: 0;
+    background: white;
+    border: 2px solid #efc4dc;
+    border-radius: 24px;
+    box-shadow: 0 14px 30px rgba(183, 66, 128, 0.13);
+}
+
+/* Center the cards */
+
+.dashboard-cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 0 auto;
+}
+
+    /* Larger cards */
+
+    .dashboard-cards > .col-md-3 {
+        width: min(100%, 390px);
+        flex: 0 1 390px;
+    }
+
+/* Card appearance */
+
+html body .dashboard-page .card {
+    border: 2px solid #ecc0db;
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(183, 66, 128, 0.13);
+}
+
+
+    /* Dashboard card headers */
+
+    html body .dashboard-page .card .card-header.bg-warning {
+        background: #F9DDEB !important;
+        color: #743653 !important;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 18px;
+    }
+
+/* ==========================================
+   BARBIE LOGIN / REGISTER FLIP TRANSITION
+   CSS ONLY
+   ========================================== */
+
+/* Enable animation between pages */
+
+@view-transition {
+    navigation: auto;
+}
+
+/* Avoid animating the entire website */
+
+html {
+    view-transition-name: none;
+}
+
+    /* Keep the same names on both pages */
+
+    html body.barbie-auth-page .barbie-auth-visual {
+        view-transition-name: barbie-photo;
+    }
+
+    html body.barbie-auth-page .barbie-auth-panel {
+        view-transition-name: barbie-form;
+    }
+
+
+/* ==========================================
+   REGISTER: SWITCH LEFT AND RIGHT SIDES
+   ========================================== */
+
+@media (min-width: 801px) {
+
+    html body.barbie-register-page
+    main.barbie-auth-shell {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 !important;
+    }
+
+    /* Register form on the left */
+
+    html body.barbie-register-page
+    .barbie-auth-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Barbie image on the right */
+
+    html body.barbie-register-page
+    .barbie-auth-visual {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+
+/* ==========================================
+   SMOOTH 3D TRANSITION
+   ========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    ::view-transition-group(barbie-photo),
+    ::view-transition-group(barbie-form) {
+        animation-duration: 0.9s;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Old Barbie image turns away */
+
+    ::view-transition-old(barbie-photo) {
+        animation: barbie-flip-out 0.75s ease-in both;
+        backface-visibility: hidden;
+    }
+
+    /* New Barbie image turns into view */
+
+    ::view-transition-new(barbie-photo) {
+        animation: barbie-flip-in 0.75s ease-out both;
+        backface-visibility: hidden;
+    }
+
+    @keyframes barbie-flip-out {
+
+        from {
+            opacity: 1;
+            transform: perspective(1400px) rotateY(0deg);
+        }
+
+        to {
+            opacity: 0.2;
+            transform: perspective(1400px) rotateY(-70deg);
+        }
+    }
+
+    @keyframes barbie-flip-in {
+
+        from {
+            opacity: 0.2;
+            transform: perspective(1400px) rotateY(70deg);
+        }
+
+        to {
+            opacity: 1;
+            transform: perspective(1400px) rotateY(0deg);
+        }
+    }
+}
+
+
+/* ==========================================
+   MOBILE: KEEP THE VERTICAL LAYOUT
+   ========================================== */
+
+@media (max-width: 800px) {
+
+    html body.barbie-register-page
+    .barbie-auth-visual,
+    html body.barbie-register-page
+    .barbie-auth-panel {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* ==========================================
+   BARBIE LUXURY ITEMS LIST - FINAL DESIGN
+   ========================================== */
+
+/* Page */
+
+.barbie-items-page {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 35px 10px 55px;
+}
+
+/* Heading */
+
+.barbie-list-heading {
+    position: relative;
+    text-align: center;
+    margin-bottom: 38px;
+    padding: 20px;
+}
+
+    .barbie-list-heading h1 {
+        font-family: var(--display);
+        font-size: clamp(36px, 5vw, 52px);
+        color: #ba2978;
+        margin: 0 0 12px;
+    }
+
+    .barbie-list-heading p {
+        font-size: 16px;
+        color: #80516d;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Decoration */
+
+    .barbie-list-heading::before {
+        content: "♛";
+        display: block;
+        font-size: 30px;
+        color: #d95a9e;
+        margin-bottom: 5px;
+    }
+
+    .barbie-list-heading::after {
+        content: "🎀";
+        position: absolute;
+        right: 4%;
+        top: 15px;
+        font-size: 42px;
+    }
+
+/* Outer container */
+
+.barbie-list-container {
+    background: rgba(255,255,255,0.96);
+    padding: 12px;
+    border-radius: 30px;
+    border: 2px solid #f5c6e0;
+    box-shadow: 0 20px 45px rgba(187,65,129,0.15);
+}
+
+.barbie-table-scroll {
+    overflow-x: auto;
+    border-radius: 22px;
+}
+
+/* Main table */
+
+html body .barbie-items-page .barbie-list-table {
+    width: 100%;
+    min-width: 1050px;
+    margin: 0;
+    border: none !important;
+    border-radius: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+    /* Table header */
+
+    html body .barbie-items-page
+    .barbie-list-table thead th {
+        background: linear-gradient( 120deg, #d64a94, #b9387f ) !important;
+        color: #ffffff !important;
+        font-family: var(--body);
+        font-weight: 800;
+        font-size: 14px;
+        text-align: left;
+        padding: 19px 14px;
+        border: none !important;
+        white-space: nowrap;
+    }
+
+    /* All table cells */
+
+    html body .barbie-items-page
+    .barbie-list-table tbody td {
+        padding: 15px 13px !important;
+        background: #ffffff !important;
+        color: #67465a !important;
+        font-family: var(--body) !important;
+        font-size: 14px;
+        font-weight: 600;
+        vertical-align: middle;
+        border: 0 !important;
+        border-bottom: 1px solid #f5dbe8 !important;
+        line-height: 1.5;
+    }
+
+    /* Alternating row colors */
+
+    html body .barbie-items-page
+    .barbie-list-table tbody tr:nth-child(even) td {
+        background: #fff2f8 !important;
+    }
+
+    /* Hover - color only */
+
+    html body .barbie-items-page
+    .barbie-list-table tbody tr:hover td {
+        background: #ffe9f3 !important;
+    }
+
+/* Automatic row numbering */
+
+.barbie-list-table tbody {
+    counter-reset: barbie-row;
+}
+
+    .barbie-list-table tbody tr {
+        counter-increment: barbie-row;
+    }
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-row-number {
+    text-align: center;
+    width: 48px;
+}
+
+.barbie-row-number::before {
+    content: counter(barbie-row);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fbe0ee;
+    color: #a52e70;
+    font-weight: 800;
+}
+
+/* Product image + name */
+
+.barbie-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 185px;
+}
+
+/* Product thumbnails */
+
+html body .barbie-items-page
+.barbie-list-table .barbie-product img {
+    width: 66px !important;
+    height: 66px !important;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #fce6f1;
+    border: 1px solid #f3c4de;
+    border-radius: 12px;
+    padding: 5px;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Product name */
+
+html body .barbie-items-page
+.barbie-list-table .barbie-product-name {
+    font-family: "Fredoka", var(--body) !important;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #a62c72 !important;
+}
+
+/* Description */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-description {
+    max-width: 320px;
+    min-width: 200px;
+    color: #735668 !important;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Price */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-price-cell {
+    text-align: center;
+}
+
+.barbie-price {
+    display: inline-block;
+    background: #fce0ee;
+    padding: 8px 13px;
+    border-radius: 25px;
+    color: #bc2676;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Discount */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-discount-cell {
+    text-align: center;
+}
+
+.barbie-discount {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+    .barbie-discount.yes {
+        background: #fce0ee;
+        color: #b52975;
+    }
+
+    .barbie-discount.no {
+        background: #f2e8ef;
+        color: #795d70;
+    }
+
+/* Category */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-category-cell {
+    text-align: center;
+}
+
+.barbie-category {
+    display: inline-block;
+    background: #f1def8;
+    color: #803f96;
+    border-radius: 25px;
+    padding: 8px 15px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Quantity */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-quantity {
+    text-align: center;
+    color: #783b5a !important;
+    font-weight: 800;
+}
+
+/* Action cell */
+
+html body .barbie-items-page
+.barbie-list-table td.barbie-actions {
+    text-align: center;
+    font-size: 14px !important;
+    white-space: nowrap;
+}
+
+/* Details with eye icon */
+
+html body .barbie-items-page
+.barbie-list-table a.barbie-details-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    margin: 3px;
+    background: linear-gradient( 135deg, #e64c9d, #be267a ) !important;
+    color: white !important;
+    border-radius: 25px;
+    font-family: var(--body);
+    font-size: 14px !important;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.barbie-details-btn svg {
+    flex-shrink: 0;
+}
+
+/* Details hover */
+
+html body .barbie-items-page
+.barbie-list-table a.barbie-details-btn:hover {
+    background: #a81c68 !important;
+    color: white !important;
+    transform: none !important;
+}
+
+/* Admin buttons - keep existing functions */
+
+html body .barbie-items-page
+.barbie-list-table a.barbie-admin-edit,
+html body .barbie-items-page
+.barbie-list-table a.barbie-admin-delete {
+    display: inline-block;
+    margin: 3px;
+    padding: 8px 12px;
+    border-radius: 22px;
+    font-size: 13px !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+html body .barbie-items-page
+.barbie-list-table a.barbie-admin-edit {
+    background: #fff0b8;
+    color: #795a0b;
+}
+
+html body .barbie-items-page
+.barbie-list-table a.barbie-admin-delete {
+    background: #f9dce6;
+    color: #aa3356;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .barbie-items-page {
+        padding: 20px 0 35px;
+    }
+
+    .barbie-list-container {
+        padding: 8px;
+    }
+
+    .barbie-list-heading::after {
+        font-size: 28px;
+        right: 0;
+    }
+}
+
+/* BARBIE DETAILS EYE ICON */
+
+.barbie-details-btn .barbie-eye {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+    /* Eye shape */
+
+    .barbie-details-btn .barbie-eye::before {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: 2px;
+        width: 14px;
+        height: 12px;
+        border: 2px solid currentColor;
+        border-radius: 75% 15%;
+        transform: rotate(45deg);
+    }
+
+    /* Eye pupil */
+
+    .barbie-details-btn .barbie-eye::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 6px;
+        width: 5px;
+        height: 5px;
+        background: currentColor;
+        border-radius: 50%;
+    }
+
+/* Center User Search Form */
+
+html body form.barbie-centered-search {
+    display: block;
+    width: 100% !important;
+    max-width: 600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 30px !important;
+    box-sizing: border-box;
+}
+
+/* Center Add Admin Form */
+
+html body .col-md-4:has(form.barbie-centered-admin) {
+    width: 100% !important;
+    max-width: 600px !important;
+    flex: 0 1 600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+html body form.barbie-centered-admin {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+html body .row:has(form.barbie-centered-admin) {
+    justify-content: center !important;
+}
+
+/* Order Details Back Link */
+
+.orders-back-link {
+    margin-top: 25px;
+}
+
+/* Barbie Store - Email Success Message */
+
+.barbie-email-success:empty {
+    display: none;
+}
+
+.barbie-email-success:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #FFF0F7;
+    color: #88345F;
+    border: 2px solid #F1C0DC;
+    border-left: 5px solid #D43889;
+    border-radius: 16px;
+    padding: 15px 18px;
+    margin-top: 22px;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(212, 56, 137, 0.08);
+}
+
+    .barbie-email-success:not(:empty)::before {
+        content: "✓";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+        background-color: #D43889;
+        color: white;
+        border-radius: 50%;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+/* Add Admin - Labels */
+
+html body .barbie-centered-admin label.control-label {
+    font-family: "Quicksand", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #3B1830 !important;
+    display: block;
+    margin-bottom: 8px;
+}

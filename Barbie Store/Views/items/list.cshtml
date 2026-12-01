@@ -1,0 +1,134 @@
+﻿
+@model IEnumerable<Barbie_Store.Models.items>
+@using Microsoft.AspNetCore.Http
+
+@{
+    if (Context.Session.GetString("Role") == "admin")
+    {
+        Layout = "~/Views/Shared/layoutMaster.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/layoutCustomer.cshtml";
+    }
+}
+
+<div class="barbie-items-page">
+    <div class="barbie-list-container">
+        <div class="barbie-table-scroll">
+
+            <table class="table barbie-list-table">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.name)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.description)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.price)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.discount)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.category)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.quantity)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="barbie-product">
+
+                                    <img src="~/images/@item.imgfile"
+                                         alt="@item.name" />
+
+                                    <span class="barbie-product-name">
+                                        @Html.DisplayFor(modelItem => item.name)
+                                    </span>
+
+                                </div>
+                            </td>
+
+                            <td class="barbie-description">
+                                @Html.DisplayFor(modelItem => item.description)
+                            </td>
+
+                            <td class="barbie-price-cell">
+                                <span class="barbie-price">
+                                    @Html.DisplayFor(modelItem => item.price)
+                                </span>
+                            </td>
+
+                            <td class="barbie-discount-cell">
+                                <span class="barbie-discount">
+                                    @Html.DisplayFor(modelItem => item.discount)
+                                </span>
+                            </td>
+
+                            <td class="barbie-category-cell">
+                                <span class="barbie-category">
+                                    @(item.category switch
+                                    {
+                                        1 => "Houses",
+                                        2 => "Cars",
+                                        3 => "Outfits",
+                                        4 => "Dolls",
+                                        _ => "Unknown"
+                                    })
+                                </span>
+                            </td>
+
+                            <td class="barbie-quantity">
+                                @Html.DisplayFor(modelItem => item.quantity)
+                            </td>
+
+                            <td class="barbie-actions">
+                                @if (Context.Session.GetString("Role") == "admin")
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id">Edit</a>
+
+                                    <text> | </text>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="barbie-details-btn">
+                                        <span class="barbie-eye"
+                                              aria-hidden="true"></span>
+                                        Details
+                                    </a>
+
+                                    <text> | </text>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id">Delete</a>
+                                }
+                                else
+                                {
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="barbie-details-btn">
+                                        <span class="barbie-eye"
+                                              aria-hidden="true"></span>
+                                        Details
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

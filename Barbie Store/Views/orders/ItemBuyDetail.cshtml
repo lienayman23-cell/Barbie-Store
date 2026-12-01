@@ -1,0 +1,167 @@
+﻿@model Barbie_Store.Models.items
+
+@{
+    ViewData["Title"] = "Buy";
+    Layout = "~/Views/Shared/layoutCustomer.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <h1>Buy</h1>
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <div class="form-group">
+                        <label class="control-label">Type</label>
+                        <input class="form-control"
+                               value="@Model.name"
+                               readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">Price</label>
+                        <input class="form-control"
+                               value="@Model.price"
+                               readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">
+                            Item Discount:
+                        </label>
+
+                        @if (Model.discount == "yes")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </div>
+
+
+                    <div class="form-group">
+                        <label class="control-label">
+                            Category
+                        </label>
+
+                        <div class="form-control">
+
+                            @if (Model.category == 1)
+                            {
+                                <text>Houses</text>
+                            }
+                            else if (Model.category == 2)
+                            {
+                                <text>Cars</text>
+                            }
+                            else if (Model.category == 3)
+                            {
+                                <text>Outfits</text>
+                            }
+                            else if (Model.category == 4)
+                            {
+                                <text>Dolls</text>
+                            }
+
+                        </div>
+                    </div>
+
+                    
+
+                    <div class="form-group">
+                        <label class="control-label">Picture</label>
+
+                        <div>
+                            <img src="~/images/@Model.imgfile"
+                                 height="150" />
+                        </div>
+                    </div>
+
+                    <form asp-controller="orders"
+                          asp-action="cartadd"
+                          method="post">
+
+                        <input type="hidden"
+                               name="itemId"
+                               value="@Model.Id" />
+
+                        <div class="form-group">
+
+                            <label for="qu"
+                                   class="control-label">
+                                Item Quantity
+                            </label>
+
+                            <input name="quantity"
+                                   class="form-control"
+                                   id="qu"
+                                   type="number"
+                                   min="1"
+                                   max="@Model.quantity"
+                                   step="1"
+                                   required
+                                   onchange="gettotal()" />
+
+                        </div>
+
+                        <p class="text-danger">
+                            @ViewData["message"]
+                        </p>
+
+                        <div class="alert alert-success"
+                             id="tot">
+                        </div>
+
+                        <input type="submit"
+                               value="Buy"
+                               class="btn btn-success" />
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+
+        function gettotal() {
+
+            var q = document.getElementById('qu').value;
+
+            var pr = '@Model.price';
+
+            if (q == "" || Number(q) < 1) {
+
+                document.getElementById("tot").innerHTML =
+                    "Please enter a valid quantity";
+
+                return;
+            }
+
+            var tot = q * pr;
+
+            if ('@Model.discount' == "yes") {
+
+                tot = (tot * 90) / 100;
+
+            }
+
+            document.getElementById("tot").innerHTML =
+                "You need to pay " + tot.toFixed(2) + " SR";
+        }
+
+    </script>
+}

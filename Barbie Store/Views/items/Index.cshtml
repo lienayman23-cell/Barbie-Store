@@ -1,0 +1,88 @@
+
+@model IEnumerable<Barbie_Store.Models.items>
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Manage Items";
+
+    if (Context.Session.GetString("Role") == "admin")
+    {
+        Layout = "~/Views/Shared/layoutMaster.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/layoutCustomer.cshtml";
+    }
+}
+
+
+
+
+<h1>Manage Items</h1>
+
+<button type="button"
+        class="btn btn-info btn-lg"
+        data-bs-toggle="modal"
+        data-bs-target="#insertModal">
+    New Item
+</button>
+
+
+
+@await Html.PartialAsync("~/Views/items/Insertitem.cshtml", new Barbie_Store.Models.items())
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.name)</th>
+            <th>@Html.DisplayNameFor(model => model.description)</th>
+            <th>@Html.DisplayNameFor(model => model.price)</th>
+            <th>@Html.DisplayNameFor(model => model.discount)</th>
+            <th>@Html.DisplayNameFor(model => model.category)</th>
+            <th>@Html.DisplayNameFor(model => model.quantity)</th>
+            <th>Image</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.name)</td>
+                <td>@Html.DisplayFor(model => item.description)</td>
+                <td>@Html.DisplayFor(model => item.price)</td>
+                <td>@Html.DisplayFor(model => item.discount)</td>
+
+                <td>
+                    @if (item.category == 1)
+                    {
+                        <text>Houses</text>
+                    }
+                    else if (item.category == 2)
+                    {
+                        <text>Cars</text>
+                    }
+                    else if (item.category == 3)
+                    {
+                        <text>Outfits</text>
+                    }
+                    else if (item.category == 4)
+                    {
+                        <text>Dolls</text>
+                    }
+                </td>
+
+                <td>@Html.DisplayFor(model => item.quantity)</td>
+                <td>
+                    <img src="~/images/@item.imgfile" height="60" />
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

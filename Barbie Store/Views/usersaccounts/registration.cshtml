@@ -1,0 +1,186 @@
+﻿
+@{
+    ViewData["Title"] = "registration";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Register - Barbie Store</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="barbie-auth-page barbie-register-page">
+
+    <main class="barbie-auth-shell">
+
+        <section class="barbie-auth-visual">
+            <div class="barbie-auth-visual-text">
+                <h2>Your Dream Starts Here</h2>
+                <p>Join Barbie Store and find your favorite styles.</p>
+            </div>
+        </section>
+
+        <section class="barbie-auth-panel">
+
+            <div class="barbie-auth-content">
+
+                <div class="barbie-auth-brand">
+                    <img src="~/images/barbie-logo.png"
+                         alt="Barbie Logo" />
+                    <span>BARBIE STORE</span>
+                </div>
+
+                <h1 class="barbie-auth-heading">
+                    Create Account
+                </h1>
+
+                <p class="barbie-auth-description">
+                    Join the Barbie Store family
+                </p>
+
+                <form asp-action="registration"
+                      method="post"
+                      class="barbie-boutique-form"
+                      onsubmit="return validateForm()">
+
+                    <div class="form-group">
+                        <label for="name">User Name</label>
+                        <input name="name"
+                               id="name"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pass">Password</label>
+                        <input name="pass"
+                               type="password"
+                               id="pass"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confpass">
+                            Confirm Password
+                        </label>
+                        <input type="password"
+                               id="confpass"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input name="email"
+                               id="email"
+                               type="email"
+                               class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job">Job</label>
+                        <select class="form-control"
+                                name="job"
+                                id="job">
+                            <option value="Fashion Designer">
+                                Fashion Designer
+                            </option>
+                            <option value="Makeup Artist">
+                                Makeup Artist
+                            </option>
+                            <option value="Fashion Stylist">
+                                Fashion Stylist
+                            </option>
+                            <option value="Model">Model</option>
+                            <option value="Student">Student</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+
+                        <label class="barbie-inline-option">
+                            <input type="radio"
+                                   name="gender"
+                                   value="male" />
+                            Male
+                        </label>
+
+                        <label class="barbie-inline-option">
+                            <input type="radio"
+                                   name="gender"
+                                   value="female" />
+                            Female
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="barbie-inline-option">
+                            <input type="checkbox"
+                                   name="married"
+                                   value="true" />
+                            Married
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <textarea name="location"
+                                  id="location"
+                                  class="form-control"
+                                  rows="4"></textarea>
+                    </div>
+
+                    <input type="submit"
+                           value="Register"
+                           class="btn barbie-submit" />
+
+                    <p class="barbie-auth-switch">
+                        Already have an account?
+                        <a href="/usersaccounts/login">
+                            Login Here
+                        </a>
+                    </p>
+
+                    <p class="barbie-auth-message">
+                        @ViewData["Message"]
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function validateForm() {
+            var password = document.getElementById("pass").value;
+            var confirm_password = document.getElementById("confpass").value;
+
+            if (password != confirm_password) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+﻿
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Login - Barbie Store</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body class="barbie-auth-page">
+
+    <main class="barbie-auth-shell">
+
+        <section class="barbie-auth-visual">
+            <div class="barbie-auth-visual-text">
+                <h2>Step Into Your Dream World</h2>
+                <p>Discover a world full of style, sparkle and imagination.</p>
+            </div>
+        </section>
+
+        <section class="barbie-auth-panel">
+
+            <div class="barbie-auth-content">
+
+                <div class="barbie-auth-brand">
+                    <img src="~/images/barbie-logo.png"
+                         alt="Barbie Logo" />
+                    <span>BARBIE STORE</span>
+                </div>
+
+                <h1 class="barbie-auth-heading">
+                    Welcome Back!
+                </h1>
+
+                <p class="barbie-auth-description">
+                    Login to your Barbie Store account
+                </p>
+
+                <form asp-action="login"
+                      method="post"
+                      class="barbie-boutique-form">
+
+                    <div class="form-group">
+                        <label for="na">User Name</label>
+                        <input name="na"
+                               id="na"
+                               class="form-control"
+                               placeholder="Enter your user name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pa">User Password</label>
+                        <input name="pa"
+                               id="pa"
+                               type="password"
+                               class="form-control"
+                               placeholder="Enter your password" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="barbie-inline-option">
+                            <input type="checkbox" name="auto" />
+                            Auto login
+                        </label>
+                    </div>
+
+                    <input type="submit"
+                           value="Login"
+                           class="btn barbie-submit" />
+
+                    <p class="barbie-auth-switch">
+                        Not registered?
+                        <a href="/usersaccounts/registration">
+                            Register Here
+                        </a>
+                    </p>
+
+                    <p class="barbie-auth-message">
+                        @ViewData["message"]
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

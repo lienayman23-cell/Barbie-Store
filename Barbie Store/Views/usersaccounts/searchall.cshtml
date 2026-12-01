@@ -1,0 +1,95 @@
+﻿
+@model Barbie_Store.Models.usersaccounts
+
+@{
+    ViewData["Title"] = "searchall";
+
+    Layout = "~/Views/Shared/layoutMaster.cshtml";
+}
+
+<h1>search</h1>
+
+<form asp-action="searchall" class="barbie-centered-search">
+    <div class="form-group">
+        <label class="control-label">Select Role</label>
+
+        <select class="form-control"
+                name="role"
+                id="ro"
+                onchange="gettitle()">
+
+            <option value="0">Please select</option>
+            <option value="admin">Admin</option>
+            <option value="customer">Customer</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label">Select Name</label>
+
+        <select class="form-control"
+                name="tit"
+                id="ti">
+        </select>
+    </div>
+
+    <input type="submit"
+           value="Show"
+           class="btn btn-default" />
+</form>
+
+<script>
+    async function gettitle() {
+        var cc = document.getElementById('ro').value;
+        var response = await fetch('/getnameAPI/' + cc);
+
+        let x = await response.json();
+        var dd = "<option>Please select</option>";
+
+        for (i = 0; i < x.length; i++) {
+            dd += "<option>" + x[i].name + "</option>";
+        }
+
+        document.getElementById("ti").innerHTML = dd;
+    }
+</script>
+
+@if (Model != null && !string.IsNullOrEmpty(Model.name))
+{
+    <div>
+        <h4>usersaccounts</h4>
+        <hr />
+
+        <dl class="row">
+
+            <dt class="col-sm-2">
+                Name
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.name)
+            </dd>
+
+            <dt class="col-sm-2">
+                Password
+            </dt>
+            <dd class="col-sm-10">
+                ********
+            </dd>
+
+            <dt class="col-sm-2">
+                Role
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.role)
+            </dd>
+
+            <dt class="col-sm-2">
+                Date of registration
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.registerdate)
+            </dd>
+
+        </dl>
+    </div>
+}

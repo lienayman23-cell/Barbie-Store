@@ -1,0 +1,49 @@
+﻿
+@model IEnumerable<Barbie_Store.Models.items>
+
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Customer Home";
+    Layout = "~/Views/Shared/layoutCustomer.cshtml";
+}
+
+<h1>Welcome @ViewData["Name"]</h1>
+
+<p>Welcome to Barbie Store</p>
+<p>Discover our beautiful Barbie collection!</p>
+
+<h2>Our Discounted Items</h2>
+
+<div class="container-fluid">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        @item.name
+                    </div>
+
+                    <div class="card-body">
+                        <img src="~/images/@item.imgfile"
+                             height="150" />
+                    </div>
+
+                    <div class="card-footer">
+                        <p>Price: @item.price</p>
+
+                        <a asp-controller="items"
+                           asp-action="Details"
+                           asp-route-id="@item.Id">More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<footer>
+    <p>Email: Barbie.Store@gmail.com</p>
+    <p>Tel: 6767676767</p>
+</footer>
